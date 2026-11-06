@@ -1,0 +1,10 @@
+/* Osnovni stilovi; dizajn aplikacije dolazi u sljedećim fazama. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
