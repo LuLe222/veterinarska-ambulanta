@@ -3,7 +3,12 @@
 import { Link, NavLink } from "react-router-dom";
 import Icon from "../Icon.jsx";
 
-const LINKS = [{ to: "/patients", label: "Pacijenti" }];
+// end: "Početna" je aktivna samo na "/", a ne na svakoj adresi koja počinje s "/".
+const LINKS = [
+  { to: "/", label: "Početna", end: true },
+  { to: "/patients", label: "Pacijenti" },
+  { to: "/owners", label: "Vlasnici" },
+];
 
 export default function AppHeader() {
   return (
@@ -19,9 +24,9 @@ export default function AppHeader() {
         </Link>
         <nav aria-label="Glavna navigacija">
           <ul className="nav-list">
-            {LINKS.map(({ to, label }) => (
+            {LINKS.map(({ to, label, end }) => (
               <li key={to}>
-                <NavLink to={to} className="nav-link">
+                <NavLink to={to} end={end} className="nav-link">
                   {label}
                 </NavLink>
               </li>

@@ -5,6 +5,9 @@ const pad = (number) => String(number).padStart(2, "0");
 // Date → "GGGG-MM-DD" po lokalnom vremenu (toISOString bi koristio UTC i oko ponoći dao krivi dan).
 export const toIsoDate = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
+// Date → "HH:MM" po lokalnom vremenu.
+export const toIsoTime = (date) => `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+
 // "2012-01-10" → "10. 1. 2012."
 export const formatDate = (isoDate) => {
   if (!isoDate) return "—";
@@ -15,7 +18,12 @@ export const formatDate = (isoDate) => {
 export const formatWeight = (kg) =>
   kg === null || kg === undefined ? "—" : `${kg.toLocaleString("hr-HR", { maximumFractionDigits: 2 })} kg`;
 
-export const formatOwnerName = ({ firstName, lastName }) => `${firstName} ${lastName}`;
+export const formatPrice = (eur) =>
+  eur === null || eur === undefined
+    ? "—"
+    : eur.toLocaleString("hr-HR", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
+
+export const formatOwnerName =({ firstName, lastName }) => `${firstName} ${lastName}`;
 
 // Puni mjeseci između datuma rođenja i današnjeg datuma (oba "GGGG-MM-DD").
 export const ageInMonths = (dateOfBirth, today) => {

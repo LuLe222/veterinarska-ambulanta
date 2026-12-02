@@ -1,22 +1,32 @@
 // Popis pacijenata: dostupan i neprijavljenom korisniku.
 // Pretraga, filtriranje, sortiranje i stranicanje rade se na klijentu, čistim funkcijama iz logic/.
 import { useMemo } from "react";
-import { useCollection } from "../hooks/useCollection.js";
-import { useTableControls } from "../hooks/useTableControls.js";
-import { combineRequests, REQUEST_STATUS } from "../logic/requestStatus.js";
-import { toPatientRows } from "../logic/patientRows.js";
-import { formatAge, formatDate, formatWeight, toIsoDate } from "../logic/format.js";
-import PageHeader from "../components/PageHeader.jsx";
-import Badge from "../components/Badge.jsx";
-import DataTable from "../components/table/DataTable.jsx";
-import Pagination from "../components/table/Pagination.jsx";
-import SearchField from "../components/table/SearchField.jsx";
-import FilterSelect from "../components/table/FilterSelect.jsx";
-import RequestState from "../components/feedback/RequestState.jsx";
-import EmptyState from "../components/feedback/EmptyState.jsx";
+import { Link } from "react-router-dom";
+import { useCollection } from "../../hooks/useCollection.js";
+import { useTableControls } from "../../hooks/useTableControls.js";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle.js";
+import { combineRequests, REQUEST_STATUS } from "../../logic/requestStatus.js";
+import { toPatientRows } from "../../logic/patientRows.js";
+import { formatAge, formatDate, formatWeight, toIsoDate } from "../../logic/format.js";
+import PageHeader from "../../components/PageHeader.jsx";
+import Badge from "../../components/Badge.jsx";
+import DataTable from "../../components/table/DataTable.jsx";
+import Pagination from "../../components/table/Pagination.jsx";
+import SearchField from "../../components/table/SearchField.jsx";
+import FilterSelect from "../../components/table/FilterSelect.jsx";
+import RequestState from "../../components/feedback/RequestState.jsx";
+import EmptyState from "../../components/feedback/EmptyState.jsx";
 
 const columns = (today) => [
-  { key: "name", label: "Ime", render: (row) => <strong>{row.name}</strong> },
+  {
+    key: "name",
+    label: "Ime",
+    render: (row) => (
+      <Link to={`/patients/${row.id}`} className="row-link">
+        {row.name}
+      </Link>
+    ),
+  },
   { key: "speciesName", label: "Vrsta", render: (row) => <Badge tone="teal">{row.speciesName || "—"}</Badge> },
   { key: "breed", label: "Pasmina" },
   { key: "ownerName", label: "Vlasnik", render: (row) => row.ownerName || "—" },
@@ -46,6 +56,7 @@ const NEUTERED_OPTIONS = [
 ];
 
 export default function PatientsPage() {
+  useDocumentTitle("Pacijenti");
   const patients = useCollection("patients");
   const species = useCollection("species");
   const owners = useCollection("owners");
