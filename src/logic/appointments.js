@@ -30,3 +30,25 @@ export const toAppointmentRows = (appointments) =>
     startsAt: startsAt(appointment),
     statusLabel: statusLabel(appointment.status),
   }));
+
+// ---------- termini ----------
+// Pregled traje 30 minuta i počinje u puni sat ili u pola sata. Prvi termin je u 8:00, a zadnji
+// u 19:30, jer ambulanta radi do 20 sati. Isto pravilo ima i poslužitelj.
+export const OPENING_HOURS = Object.freeze({ first: "08:00", last: "19:30", slotMinutes: 30 });
+
+// "HH:MM" → broj minuta od ponoći, i obrnuto. U minutama se termini lako uspoređuju i zbrajaju.
+export const toMinutes = (time) => {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+
+export const fromMinutes = (total) =>
+  `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+
+// Svi termini u danu: ["08:00", "08:30", …, "19:30"]. Iz njih se puni padajući izbornik vremena,
+// pa korisnik ni ne može odabrati vrijeme izvan radnog vremena.
+export const appointmentTimeSlots = ({ first, last, slotMinutes } = OPENING_HOURS) => {
+  const slots = [];
+  for (let t = toMinutes(first); t <= toMinutes(last); t += slotMinutes) slots.push(fromMinutes(t));
+  return slots;
+};
